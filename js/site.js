@@ -86,6 +86,12 @@ menuBtn.addEventListener('click', () => setMenu(menuBtn.getAttribute('aria-expan
 menu.addEventListener('click', (e) => { if (e.target.closest('a')) setMenu(false); });
 addEventListener('keydown', (e) => { if (e.key === 'Escape' && !menu.hidden) { setMenu(false); menuBtn.focus(); } });
 
+/* Keep one- and two-letter words (A, In, of, &) on the line with the word after them */
+$$('h1, h2, h3, .shaam-q p').forEach((el) => {
+  const tw = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+  for (let n = tw.nextNode(); n; n = tw.nextNode()) n.textContent = n.textContent.replace(/(^|\s)([\p{L}\p{N}&]{1,2})[ \t\n]+(?=\S)/gu, '$1$2\u00a0');
+});
+
 /* Split headings into words for the rise reveal ---------------------------- */
 $$('.split').forEach((el) => {
   let i = 0;
@@ -93,9 +99,9 @@ $$('.split').forEach((el) => {
     [...node.childNodes].forEach((n) => {
       if (n.nodeType === 3) {
         const frag = document.createDocumentFragment();
-        n.textContent.split(/(\s+)/).forEach((t) => {
+        n.textContent.split(/([ \t\n\r]+)/).forEach((t) => {
           if (!t) return;
-          if (/^\s+$/.test(t)) { frag.append(' '); return; }
+          if (/^[ \t\n\r]+$/.test(t)) { frag.append(' '); return; }
           const w = document.createElement('span'); w.className = 'w';
           const s = document.createElement('span'); s.textContent = t; s.style.setProperty('--wi', i++);
           w.append(s); frag.append(w);
