@@ -1,12 +1,16 @@
 BEGIN:VCALENDAR
 VERSION:2.0
 PRODID:-//WSCTS 2027//Homepage//EN
+METHOD:PUBLISH
 BEGIN:VEVENT
 UID:wscts2027-lucknow@wscts2027
-DTSTAMP:20261210T000000Z
+DTSTAMP:20261213T000000Z
 DTSTART;VALUE=DATE:20270923
 DTEND;VALUE=DATE:20270927
 SUMMARY:WSCTS 2027 · 35th Annual Conference
-LOCATION:Lecture Theatre Complex\, SGPGIMS\, Lucknow\, Uttar Pradesh\, India
+DESCRIPTION:35th Annual Conference of the World Society of Cardiovascular &
+  Thoracic Surgeons\, hosted by SGPGIMS\, Lucknow.
+LOCATION:Lecture Theatre Complex\, SGPGIMS\, Lucknow\, Uttar Pradesh\,
+  India
 END:VEVENT
 END:VCALENDAR
